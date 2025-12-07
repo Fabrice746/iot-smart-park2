@@ -1,0 +1,43 @@
+// SMART PARKING SYSTEM (No Serial Monitor)
+// Uses 3 ultrasonic sensors (HC-SR04) and 3 LEDs to show slot status
+
+#define trig1 2
+#define echo1 3
+#define led1 8   // Slot 1 LED
+#define led2 9   // Slot 2 LED
+#define led3 10  // Slot 3 LED
+
+long duration;
+int distance1;
+
+// Function to measure distance in cm
+int getDistance(int trig, int echo) {
+  digitalWrite(trig, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  duration = pulseIn(echo, HIGH);
+  int dist = duration * 0.034 / 2;  // distance in cm
+  return dist;
+}
+
+void setup() {
+  pinMode(trig1, OUTPUT);
+  pinMode(echo1, INPUT);
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+  pinMode(led3, OUTPUT);
+}
+
+void loop() {
+  // Measure distances
+  distance1 = getDistance(trig1, echo1);
+
+  // If distance < 10cm, car detected → LED ON
+  digitalWrite(led1, distance1 < 10 ? HIGH : LOW);
+  digitalWrite(led2, distance2 < 10 ? HIGH : LOW);
+  digitalWrite(led3, distance3 < 10 ? HIGH : LOW);
+
+  delay(500); // small delay for stability
+}
